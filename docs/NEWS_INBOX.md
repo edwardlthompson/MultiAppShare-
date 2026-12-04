@@ -71,3 +71,13 @@ _No new tasks. See the news items above._
 **Tasks for the planning agent**
 
 - [ ] Use Gradle 9.9.3 rather than 9.9.2 when doing the open wrapper bump — 9.9.3 has the same security fixes plus a Windows startup regression fix, so one bump covers both. Label: `[AGENT]` · Priority: P3 · https://github.com/gradle/gradle/releases/tag/v9.9.3 (BUILD_PLAN row left unchanged)
+
+## 2026-12-04
+
+**News and updates**
+
+- JetBrains published the first [Kotlin Ecosystem Security Digest](https://blog.jetbrains.com/kotlin/2026/12/kotlin-ecosystem-security-digest-1-copy/) (Dec 4). Kotlin 2.5.0 fixes four CVEs (a high-severity path traversal in Kotlin Multiplatform dependency metadata, KAPT classpath snapshots, Kotlin/Native unpacking and Kotlin/JS package names); kotlinx.serialization before 1.12.0 can be knocked over by deeply nested JSON (CVE-2026-135271, low); Kotlin before 2.4.20 has a build-cache deserialization bug ([CVE-2026-53914](https://github.com/advisories/GHSA-r937-wjx7-w2jp)); Ktor 3.6.1/3.6.2 fix request smuggling and DoS in the CIO engine, session forgery, auth bypasses and client cookie/cache leaks. This repo is on Kotlin 2.4.10 and kotlinx-serialization 1.11.0 (gradle/libs.versions.toml), and decodes backup files, share snapshots and GitHub release JSON with `Json.decodeFromString` (core-domain BackupPayload.kt, ShareSessionStore.kt, GithubReleaseJson.kt), so a crafted backup could crash the app with a stack overflow. kotlinx.serialization [1.12.0](https://github.com/Kotlin/kotlinx.serialization/releases/tag/v1.12.0) had a breaking exception-propagation change that 1.13.0 rolled back, so 1.13.0 is the version to pick.
+
+**Tasks for the planning agent**
+
+- [ ] Bump kotlinx-serialization 1.11.0 to 1.13.0 and Kotlin 2.4.10 to 2.4.20 or later (2.5.0 if AGP allows) — 1.13.0 adds a JSON nesting-depth limit so a crafted backup import fails with an exception instead of a stack overflow, and 2.4.20 fixes the build-cache deserialization CVE. Label: `[AGENT]` · Priority: P3 · https://blog.jetbrains.com/kotlin/2026/12/kotlin-ecosystem-security-digest-1-copy/
