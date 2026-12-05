@@ -81,3 +81,13 @@ _No new tasks. See the news items above._
 **Tasks for the planning agent**
 
 - [ ] Bump kotlinx-serialization 1.11.0 to 1.13.0 and Kotlin 2.4.10 to 2.4.20 or later (2.5.0 if AGP allows) — 1.13.0 adds a JSON nesting-depth limit so a crafted backup import fails with an exception instead of a stack overflow, and 2.4.20 fixes the build-cache deserialization CVE. Label: `[AGENT]` · Priority: P3 · https://blog.jetbrains.com/kotlin/2026/12/kotlin-ecosystem-security-digest-1-copy/
+
+## 2026-12-05
+
+**News and updates**
+
+- Android 18 [Beta 1](https://developer.android.com/blog/posts/the-first-beta-of-android-18) (Dec 4, API 38, platform stability targeted for February) adds per-process soft memory limits for processes running a service with no visible UI, including most foreground service types: crossing the limit doesn't kill the app, but the kernel evicts cold pages and swaps idle heap, so work slows if the service's own working set is too big. Google's advice is to drop hidden UI state and bitmaps as soon as the screen goes away, or move long UI-free work into its own process. `SharingService` is a `dataSync` foreground service in the main app process.
+
+**Tasks for the planning agent**
+
+- [ ] Run a large multi-app share on an Android 18 Beta 1 emulator with the app backgrounded and check `SharingService` against the new soft memory limit (dumpsys meminfo Memory Budget), releasing preview bitmaps when the UI goes away — the share service keeps the whole UI process alive in the background, which is the pattern the new limits target. Label: `[AGENT]` · Priority: P3 · https://developer.android.com/blog/posts/the-first-beta-of-android-18
