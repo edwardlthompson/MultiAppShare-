@@ -91,3 +91,13 @@ _No new tasks. See the news items above._
 **Tasks for the planning agent**
 
 - [ ] Run a large multi-app share on an Android 18 Beta 1 emulator with the app backgrounded and check `SharingService` against the new soft memory limit (dumpsys meminfo Memory Budget), releasing preview bitmaps when the UI goes away — the share service keeps the whole UI process alive in the background, which is the pattern the new limits target. Label: `[AGENT]` · Priority: P3 · https://developer.android.com/blog/posts/the-first-beta-of-android-18
+
+## 2026-12-11
+
+**News and updates**
+
+- Gradle [9.9.4](https://docs.gradle.org/9.9.4/release-notes.html) and [8.14.9](https://docs.gradle.org/8.14.9/release-notes.html) (Dec 10) fix a **Critical (9.3)** code-injection bug in Kotlin DSL plugin accessors and a High (8.9) bug where the repository content filter includeModule matched module names as regular expressions, so a filter could let in modules it was meant to exclude. Both also bump bundled Apache Commons Codec, Apache MINA SSHD (4 CVEs) and dd-plist. This repo's wrapper is on 9.9.3; the target is 9.9.4.
+
+**Tasks for the planning agent**
+
+- [x] Bump the Gradle wrapper 9.9.3 → 9.9.4 and commit the regenerated wrapper jar and distributionSha256Sum (Critical Kotlin DSL plugin-accessor code injection, High includeModule regex filter; supersedes the open 9.9.2/8.14.8 wrapper row) — It closes a Critical build-time code-injection hole and a dependency-filter bypass in every Gradle build of this repo. Label: [AGENT] · Priority: P1 · https://docs.gradle.org/9.9.4/release-notes.html (synced to BUILD_PLAN)
